@@ -1,4 +1,8 @@
 
+The route icon uses `lineInfos.text_color` when provided. Otherwise it uses the
+default text color for `lineInfos.type` (or `lineInfos.vehicleType`), falling
+back to black when there is no matching default.
+
 The following example demonstrates the use of RouteSchedule.
 
 ```jsx

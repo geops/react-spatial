@@ -17,7 +17,7 @@ import {
   getHoursAndMinutes,
 } from "../../utils/timeUtils";
 
-const { getBgColor } = realtimeConfig;
+const { getBgColor, getTextColor } = realtimeConfig;
 
 /**
  * Returns a color class to display the delay.
@@ -282,14 +282,15 @@ const defaultRenderHeader = ({
     type,
     vehicleType,
   } = lineInfos;
+  const routeType = type ?? vehicleType;
   return (
     <div className="rt-route-header">
       <span
         className="rt-route-icon"
         style={{
           /* stylelint-disable-next-line value-keyword-case */
-          backgroundColor: stroke || getBgColor(type || vehicleType),
-          color: textColor || "black",
+          backgroundColor: stroke || getBgColor(routeType),
+          color: textColor || getTextColor(routeType) || "black",
         }}
       >
         {shortName}

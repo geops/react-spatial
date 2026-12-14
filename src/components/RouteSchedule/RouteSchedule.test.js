@@ -102,6 +102,25 @@ describe("RouteSchedule", () => {
     expect(tree).toMatchSnapshot();
   });
 
+  test.each([
+    ["uses the vehicle type fallback", { type: "Bus" }, "rgb(255, 255, 255)"],
+    [
+      "prefers the supplied text color",
+      { text_color: "red", type: "Bus" },
+      "red",
+    ],
+    ["preserves type zero", { type: 0, vehicleType: 3 }, "rgb(0, 0, 0)"],
+    ["falls back to black for an unknown type", { type: "Unknown" }, "black"],
+  ])("%s for the route icon", (_name, route, color) => {
+    const { getByText } = render(
+      <RouteSchedule
+        lineInfos={{ ...lineInfos, ...route, stations: [] }}
+        trackerLayer={new TrackerLayer({})}
+      />,
+    );
+    expect(getByText(lineInfos.shortName).style.color).toBe(color);
+  });
+
   // to test: on station click
   // to test: time formating
   // to test: delay formating
