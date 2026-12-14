@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.12.4](https://github.com/geops/react-spatial/compare/v1.12.3...v1.12.4) (2026-12-14)
+
+
+### Bug Fixes
+
+* use getTextColor for route icon text color ([8d689cd](https://github.com/geops/react-spatial/commit/8d689cddaed8ef3c8847cd6bcee6b993a110a1e7))
+
 ### [1.12.3](https://github.com/geops/react-spatial/compare/v1.12.2...v1.12.3) (2026-05-27)
 
 
